@@ -351,6 +351,17 @@
     .cta:hover{transform:translateY(-3px) scale(1.06)}
     .cta:active{transform:translateY(0) scale(.98)}
   }
+  /* notificação de compra */
+  .bt{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:70;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:11px;width:min(340px,calc(100vw - 28px));padding:11px 13px;border-radius:14px;background:#0E2A4Cee;border:1px solid #ffffff24;box-shadow:0 20px 44px -14px #000e,0 1px 0 #ffffff1a inset;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);opacity:0;transform:translateY(18px) scale(.97);pointer-events:none;transition:opacity .4s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
+  .bt.on{opacity:1;transform:none}
+  .bt-ic{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:linear-gradient(150deg,var(--tq),var(--tqd));box-shadow:0 4px 12px -4px #000a}
+  .bt-ic svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .bt-tx{min-width:0;font:400 12.5px/1.4 var(--sans);color:var(--mut)}
+  .bt-nm{display:block;font:700 13.5px/1.3 var(--sans);color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bt-ac strong{color:var(--tx);font-weight:700}
+  .bt-tm{display:flex;align-items:center;gap:6px;margin-top:2px;font:600 11.5px var(--sans);color:#8FA6C0}
+  .bt-tm::before{content:"";width:6px;height:6px;border-radius:50%;background:#2FD07A;box-shadow:0 0 0 3px #2FD07A26}
+  @media (prefers-reduced-motion: reduce){.bt{transform:none;transition:opacity .3s ease}}
 </style>
 </head>
 <body>
@@ -546,6 +557,36 @@ document.documentElement.classList.add('js');
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   }), { threshold: 0.15 });
   els.forEach(el => io.observe(el));
+})();
+</script>
+
+<div class="bt" id="bt" aria-hidden="true">
+  <span class="bt-ic"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 10.3a2 2 0 0 1-2 1.7H8.2a2 2 0 0 1-2-1.7L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/><path d="M9.5 13.5l2 2 3.5-4"/></svg></span>
+  <div class="bt-tx">
+    <b class="bt-nm">Maria S.</b>
+    <span class="bt-ac">comprou o manual por <strong>R$ 27</strong></span>
+    <span class="bt-tm"><time>10:42</time> · agora mesmo</span>
+  </div>
+</div>
+<script>
+(() => {
+  const el = document.getElementById('bt');
+  if (!el) return;
+  const nm = el.querySelector('.bt-nm'), tm = el.querySelector('.bt-tm time');
+  const nomes = ['Maria S.', 'João P.', 'Ana C.', 'Carlos M.', 'Fernanda R.', 'Rafael L.', 'Juliana T.', 'Marcos V.', 'Patrícia N.', 'Bruno A.', 'Camila F.', 'Diego S.'];
+  let i = Math.floor(Math.random() * nomes.length), hide;
+  const dois = n => String(n).padStart(2, '0');
+  const ciclo = () => {
+    i = (i + 1) % nomes.length;
+    const d = new Date();
+    nm.textContent = nomes[i];
+    tm.textContent = dois(d.getHours()) + ':' + dois(d.getMinutes());
+    el.classList.add('on');
+    clearTimeout(hide);
+    hide = setTimeout(() => el.classList.remove('on'), 6000);
+  };
+  setTimeout(ciclo, 2000);
+  setInterval(ciclo, 10000);
 })();
 </script>
 </body>
