@@ -27,8 +27,8 @@
   ul.pts{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:10px;max-width:48ch}
   ul.pts li{padding-left:30px;position:relative}
   .buy{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
-  .cta{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border-radius:14px;background:var(--yl);color:#000;text-decoration:none;font:800 18px var(--sans);box-shadow:0 6px 0 #b39400,0 14px 24px -12px #000a;transition:transform .15s}
-  .cta:hover{transform:translateY(-2px)}
+  .cta{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border-radius:14px;background:var(--yl);color:#000;text-decoration:none;font:800 18px var(--sans);box-shadow:0 6px 0 #b39400,0 14px 24px -12px #000a;transition:box-shadow .2s ease,filter .2s ease}
+  .cta:hover{filter:brightness(1.06)}
   .cta:focus-visible{outline:3px solid var(--tq);outline-offset:4px}
   .price{font:700 16px var(--sans);color:var(--mut)}
   .price s{font-size:16px;margin-right:6px;text-decoration-thickness:2px}
@@ -220,7 +220,7 @@
     .pool::after{animation:shimmer 18s ease-in-out infinite alternate}
     .close::before{animation:drift 28s ease-in-out infinite alternate}
     .water::after{animation:sheen 12s ease-in-out infinite alternate}
-    html.js .reveal{opacity:0;transform:translate3d(0,12px,0);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+    html.js .reveal{opacity:0;transform:translate3d(0,6px,0);transition:opacity .5s cubic-bezier(.2,.7,.2,1),transform .5s cubic-bezier(.2,.7,.2,1)}
     html.js .reveal.in{opacity:1;transform:none}
     html.js .cmp.reveal .c i{transform:scaleX(0);transform-origin:left center;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
     html.js .cmp.in .c i{transform:scaleX(1)}
@@ -347,10 +347,21 @@
   .cta{background:linear-gradient(105deg,#fff0 40%,#fff9 50%,#fff0 60%) 100% 0/250% 100% no-repeat,var(--yl);transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s ease,filter .25s ease,background-position .9s ease}
   .cta:hover{background-position:0% 0,0 0;filter:brightness(1.14);box-shadow:0 6px 0 #b39400,0 18px 34px -10px #000c,0 0 34px 8px #FFD400aa}
   .cta:hover::before{filter:blur(14px) brightness(1.5)}
+  .cta:active{box-shadow:inset 0 0 0 100px #ffffff2e,0 2px 0 #b39400,0 6px 14px -10px #000a,0 0 20px 2px #FFD40066}
   @media (prefers-reduced-motion: no-preference){
-    .cta:hover{transform:translateY(-3px) scale(1.06)}
-    .cta:active{transform:translateY(0) scale(.98)}
+    @keyframes ctaPulse{0%,100%{opacity:.5;filter:blur(10px)}50%{opacity:.95;filter:blur(15px)}}
+    .hero .cta::before{animation:ctaPulse 3.6s ease-in-out infinite}
+    @keyframes txtIn{from{opacity:0}to{opacity:1}}
+    .hero .copy > *{animation:txtIn .7s ease both}
+    .hero .copy > :nth-child(1){animation-delay:.05s}
+    .hero .copy > :nth-child(2){animation-delay:.12s}
+    .hero .copy > :nth-child(3){animation-delay:.2s}
+    .hero .copy > :nth-child(4){animation-delay:.28s}
+    .hero .copy > :nth-child(5){animation-delay:.36s}
+    .hero .copy > :nth-child(6){animation-delay:.44s}
+    .hero .copy > :nth-child(7){animation-delay:.52s}
   }
+  @media (prefers-reduced-motion: reduce){.hero .copy > *{animation:none}}
   /* headline de resultado */
   .hero h1 em{font-style:normal;color:var(--yl)}
   /* credenciais do autor */
