@@ -304,6 +304,26 @@
     .bot .rb{animation:trail 1.8s linear infinite;animation-delay:var(--dl)}
   }
   @media (prefers-reduced-motion: reduce){.bot,.bubs{display:none}}
+
+  /* v7: desktop hero composition: centred copy and CTA, clipboard pushed to the right */
+  @media (min-width:821px){
+    .hero{display:block;padding:52px 0 300px}
+    .hero .copy{width:min(540px,100%);margin:0 auto;text-align:center}
+    .hero .copy .kicker,.hero .copy .badge{text-align:center}
+    .hero .copy .sub{margin-left:auto;margin-right:auto}
+    .hero .copy .hook{margin-left:auto;margin-right:auto;border-left:0;border-top:4px solid var(--yl);border-radius:0 0 10px 10px;background:#10305Acc}
+    ul.pts{margin-left:auto;margin-right:auto}
+    ul.pts li{padding-left:0;display:flex;justify-content:center;align-items:center;gap:10px}
+    ul.pts svg{position:static;flex:none}
+    .buy{justify-content:center}
+    .hero .stage{position:absolute;right:-130px;bottom:199px;top:auto;width:467px;height:560px}
+    .hero .buy{flex-direction:column;gap:12px}
+  }
+  @media (min-width:821px) and (max-width:1180px){
+    .hero .copy{width:min(440px,100%)}
+    .hero .stage{right:-60px;bottom:165px}
+    .clb{--k:1}
+  }
 </style>
 </head>
 <body>
