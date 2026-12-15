@@ -433,7 +433,7 @@
   // cover placeholder into the cover sheet
   document.querySelectorAll('[data-cover]').forEach(el => el.appendChild(tpl.content.cloneNode(true)));
 
-  const LIFT = 16, SLOW = 0.35, FAST = 2.4;   // degrees per 60 fps frame: slow facing front, fast facing back
+  const LIFT = 16, SLOW = 0.12, FAST = 2.4;   // degrees per 60 fps frame: slow facing front, fast facing back
   let ry = -8, rx = 6, lift = 0, last = performance.now();
   let drag = null, hover = false;
 
