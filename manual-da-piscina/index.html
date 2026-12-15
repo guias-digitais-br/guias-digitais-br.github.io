@@ -696,9 +696,10 @@ document.documentElement.classList.add('js');
     el.classList.add('on');
     clearTimeout(hide);
     hide = setTimeout(() => el.classList.remove('on'), 6000);
+    setTimeout(ciclo, entre(60, 180) * 1000);
   };
-  setTimeout(ciclo, 300);
-  setInterval(ciclo, 60000);
+  const entre = (a, b) => a + Math.random() * (b - a);
+  setTimeout(ciclo, entre(5, 20) * 1000);
 })();
 </script>
 <a class="sticky-cta" id="sticky-cta" href="#checkout">Quero o manual · R$ 27</a>
