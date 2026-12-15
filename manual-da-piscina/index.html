@@ -416,17 +416,6 @@
   html.js .proof.in figure:nth-child(3){transition-delay:.24s}
   .proof figure:hover,.sample:hover,.check:hover{box-shadow:0 0 0 1px #0FA3B166,0 14px 30px -20px #000d}
   @media (prefers-reduced-motion: reduce){html.js .proof figure{opacity:1;transform:none}}
-  .chk{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin:16px 0 12px;max-width:640px}
-  @media (max-width:620px){.chk{grid-template-columns:1fr}}
-  .chk label{display:flex;align-items:center;gap:10px;cursor:pointer;font:500 14.5px var(--sans);color:var(--tx)}
-  .chk input{position:absolute;opacity:0;pointer-events:none}
-  .chk i{position:relative;flex:0 0 20px;width:20px;height:20px;border-radius:6px;border:1.5px solid #ffffff40;background:#0B254533;transition:background .2s,border-color .2s}
-  .chk i::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #04222A;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) scale(0);transition:transform .25s cubic-bezier(.2,.9,.3,1.4)}
-  .chk input:checked + i{background:var(--tq);border-color:var(--tq)}
-  .chk input:checked + i::after{transform:rotate(45deg) scale(1)}
-  .chk input:focus-visible + i{outline:2px solid var(--yl);outline-offset:3px}
-  .chk label.done span{color:var(--mut);text-decoration:line-through;text-decoration-color:var(--tq)}
-  .chk-status{margin:0;font:700 13px var(--sans);color:var(--tq)}
   .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:65;display:none;align-items:center;justify-content:center;min-height:54px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--yl);color:#000;font:800 16px var(--sans);text-decoration:none;box-shadow:0 -8px 24px -12px #000c;opacity:0;pointer-events:none;transition:opacity .3s ease}
   .sticky-cta.on{opacity:1;pointer-events:auto}
   @media (max-width:820px){.sticky-cta{display:flex} body.sticky-on .bt{bottom:calc(72px + env(safe-area-inset-bottom))}}
@@ -562,20 +551,6 @@
   </section>
 
   <div class="mosaic"></div>
-
-  <section class="inside ficha2">
-    <h2>Checagem semanal</h2>
-    <p class="note">Marque o que já conferiu. Fica salvo neste navegador.</p>
-    <div class="chk" id="chk">
-      <label><input type="checkbox"><i></i><span>Cloro livre entre 1 e 3 ppm</span></label>
-      <label><input type="checkbox"><i></i><span>pH entre 7,2 e 7,6</span></label>
-      <label><input type="checkbox"><i></i><span>Alcalinidade conferida</span></label>
-      <label><input type="checkbox"><i></i><span>Filtro limpo</span></label>
-      <label><input type="checkbox"><i></i><span>Bomba sem ruído</span></label>
-      <label><input type="checkbox"><i></i><span>Nível da água certo</span></label>
-    </div>
-    <p class="chk-status" id="chk-status">0 de 6 ok</p>
-  </section>
 
   <section class="inside free">
     <h2>Grátis, antes de comprar</h2>
@@ -737,23 +712,6 @@ document.documentElement.classList.add('js');
       document.body.classList.toggle('sticky-on', hide);
     }, {threshold: 0}).observe(alvo);
   }
-  const box = document.getElementById('chk');
-  if (!box) return;
-  const KEY = 'piscina-checagem', st = document.getElementById('chk-status');
-  const inputs = [...box.querySelectorAll('input')];
-  let saved = {};
-  try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
-  const quando = ts => { const d = Math.floor((Date.now() - ts) / 864e5); return d <= 0 ? 'hoje' : d === 1 ? 'há 1 dia' : 'há ' + d + ' dias'; };
-  const render = save => {
-    const n = inputs.filter(i => i.checked).length;
-    inputs.forEach(i => i.closest('label').classList.toggle('done', i.checked));
-    if (save && n) saved.ts = Date.now();
-    st.textContent = n + ' de ' + inputs.length + ' ok' + (saved.ts ? ' · última checagem ' + quando(saved.ts) : '');
-    if (save) { try { localStorage.setItem(KEY, JSON.stringify({items: inputs.map(i => i.checked), ts: saved.ts || 0})); } catch (e) {} }
-  };
-  if (saved.items) saved.items.forEach((v, k) => { if (inputs[k]) inputs[k].checked = v; });
-  inputs.forEach(i => i.addEventListener('change', () => render(true)));
-  render(false);
 })();
 </script>
 </body>
