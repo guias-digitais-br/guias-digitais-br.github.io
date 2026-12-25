@@ -4,11 +4,31 @@
 .lj-seguro li::before{content:"";position:absolute;left:3px;top:.32em;width:6px;height:11px;border:solid var(--lj-ac);border-width:0 2px 2px 0;transform:rotate(42deg)}
 .buy .lj-seguro{flex-basis:100%;margin:0}
 .close .lj-seguro{color:inherit}
-.lj-paginas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:32px}
-.lj-paginas figure{margin:0}
-.lj-paginas a{display:block;border:1px solid var(--lj-line);border-radius:8px;overflow:hidden;background:#fff}
-.lj-paginas img{display:block;width:100%;height:auto}
-.lj-paginas figcaption{margin-top:12px;font-size:16px;line-height:1.5;color:var(--lj-mut)}
+/* paginas do ebook: uma na frente, as outras atras, arrasta para o lado */
+.lj-dentro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"tx deck" "nav deck";grid-template-rows:1fr 1fr;gap:28px 48px}
+.lj-d-tx{grid-area:tx;align-self:end}
+.lj-d-tx p{margin:16px 0 0;font-size:17px;line-height:1.55;color:var(--lj-mut)}
+.lj-paginas{grid-area:deck;display:flex;gap:16px;overflow-x:auto}
+.lj-paginas figure{flex:0 0 78%;margin:0}
+.lj-paginas a{display:block;border-radius:8px;overflow:hidden;background:#fff}
+.lj-paginas img{display:block;width:100%;height:auto;-webkit-user-drag:none;user-select:none}
+.lj-paginas figcaption{margin-top:12px;font-size:16px;color:var(--lj-mut)}
+.lj-paginas.deck{position:relative;display:block;overflow:visible;width:min(340px,72%);margin:16px auto;aspect-ratio:var(--lj-prop,3/4);touch-action:pan-y;cursor:grab;user-select:none}
+.lj-paginas.deck:active{cursor:grabbing}
+.deck figure{position:absolute;inset:0;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.deck figure[data-k="0"]{z-index:3;transform:none}
+.deck figure[data-k="1"]{z-index:2;transform:translateX(15%) rotate(4deg) scale(.93)}
+.deck figure[data-k="2"]{z-index:1;transform:translateX(-15%) rotate(-4deg) scale(.93)}
+.deck a{height:100%;box-shadow:0 0 0 1px #0000001f,0 18px 36px -18px #000000b3}
+.deck a::after{content:"";position:absolute;inset:0;border-radius:8px;background:#0b1420;opacity:0;transition:opacity .45s ease;pointer-events:none}
+.deck figure:not([data-k="0"]) a::after{opacity:.28}
+.deck img{height:100%;object-fit:cover;object-position:top}
+.deck figcaption{display:none}
+.lj-d-nav{grid-area:nav;align-self:start;display:flex;align-items:center;gap:14px;min-height:48px}
+.lj-d-nav button{display:grid;place-items:center;width:48px;height:48px;padding:0;border:1px solid var(--lj-line);border-radius:50%;background:var(--lj-card);color:inherit;cursor:pointer;transition:border-color .2s ease}
+.lj-d-nav button:hover{border-color:var(--lj-ac)}
+.lj-d-nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lj-d-nav span{min-width:52px;text-align:center;font-size:16px;font-variant-numeric:tabular-nums;color:var(--lj-mut)}
 .lj-serve{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:32px}
 .lj-serve h3,.lj-garantia h3{margin:0 0 12px;font:700 22px/1.25 var(--lj-disp)}
 .lj-serve ul{margin:0;padding:0;list-style:none}
@@ -27,10 +47,11 @@
 .lj-faq summary::after{content:"+";font-size:24px;line-height:1;color:var(--lj-ac)}
 .lj-faq details[open] summary::after{content:"\2212"}
 .lj-faq details p{margin:0;padding:0 40px 20px 0;line-height:1.6;color:var(--lj-mut)}
-.lj-faq summary:focus-visible,.lj-paginas a:focus-visible{outline:3px solid var(--lj-ac);outline-offset:4px}
+.lj-faq summary:focus-visible,.lj-paginas a:focus-visible,.lj-d-nav button:focus-visible{outline:3px solid var(--lj-ac);outline-offset:4px}
 @media (max-width:820px){
-  .lj-paginas{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
-  .lj-paginas figure{flex:0 0 78%;scroll-snap-align:start}
+  .lj-dentro{grid-template-columns:minmax(0,1fr);grid-template-areas:"tx" "deck" "nav";grid-template-rows:none;gap:20px}
+  .lj-d-nav{justify-content:center}
   .lj-serve,.lj-passos{grid-template-columns:1fr;gap:24px}
   .lj-garantia{grid-template-columns:1fr;gap:12px;padding:24px}
 }
+@media (prefers-reduced-motion:reduce){.deck figure,.deck a::after{transition:none}}
