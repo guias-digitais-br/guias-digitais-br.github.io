@@ -1,0 +1,36 @@
+/* Blocos comuns das paginas de venda. Cada pagina define --lj-card, --lj-line, --lj-mut, --lj-ac e --lj-disp. */
+.lj-seguro{list-style:none;display:flex;flex-wrap:wrap;gap:6px 20px;margin:18px 0 0;padding:0;font-size:15px;line-height:1.5;color:var(--lj-mut)}
+.lj-seguro li{position:relative;padding-left:22px}
+.lj-seguro li::before{content:"";position:absolute;left:3px;top:.32em;width:6px;height:11px;border:solid var(--lj-ac);border-width:0 2px 2px 0;transform:rotate(42deg)}
+.buy .lj-seguro{flex-basis:100%;margin:0}
+.close .lj-seguro{color:inherit}
+.lj-paginas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:32px}
+.lj-paginas figure{margin:0}
+.lj-paginas a{display:block;border:1px solid var(--lj-line);border-radius:8px;overflow:hidden;background:#fff}
+.lj-paginas img{display:block;width:100%;height:auto}
+.lj-paginas figcaption{margin-top:12px;font-size:16px;line-height:1.5;color:var(--lj-mut)}
+.lj-serve{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:32px}
+.lj-serve h3,.lj-garantia h3{margin:0 0 12px;font:700 22px/1.25 var(--lj-disp)}
+.lj-serve ul{margin:0;padding:0;list-style:none}
+.lj-serve li{padding:12px 0;border-top:1px solid var(--lj-line);line-height:1.5}
+.lj-passos{list-style:none;counter-reset:p;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin:32px 0 0;padding:0}
+.lj-passos li{counter-increment:p;padding-top:16px;border-top:2px solid var(--lj-ac);line-height:1.55}
+.lj-passos li::before{content:counter(p);display:block;margin-bottom:4px;font:700 28px/1.1 var(--lj-disp);color:var(--lj-ac)}
+.lj-garantia{display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center;margin-top:40px;padding:28px 32px;border:1px solid var(--lj-line);border-radius:12px;background:var(--lj-card)}
+.lj-garantia strong{font:700 48px/1 var(--lj-disp);color:var(--lj-ac);white-space:nowrap}
+.lj-garantia p{margin:0;line-height:1.6}
+.lj-seguro a,.lj-garantia a,.lj-faq a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.lj-faq{max-width:760px;margin-top:24px;border-bottom:1px solid var(--lj-line)}
+.lj-faq details{border-top:1px solid var(--lj-line)}
+.lj-faq summary{display:flex;justify-content:space-between;gap:20px;padding:18px 0;font-weight:600;line-height:1.4;cursor:pointer;list-style:none}
+.lj-faq summary::-webkit-details-marker{display:none}
+.lj-faq summary::after{content:"+";font-size:24px;line-height:1;color:var(--lj-ac)}
+.lj-faq details[open] summary::after{content:"\2212"}
+.lj-faq details p{margin:0;padding:0 40px 20px 0;line-height:1.6;color:var(--lj-mut)}
+.lj-faq summary:focus-visible,.lj-paginas a:focus-visible{outline:3px solid var(--lj-ac);outline-offset:4px}
+@media (max-width:820px){
+  .lj-paginas{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+  .lj-paginas figure{flex:0 0 78%;scroll-snap-align:start}
+  .lj-serve,.lj-passos{grid-template-columns:1fr;gap:24px}
+  .lj-garantia{grid-template-columns:1fr;gap:12px;padding:24px}
+}
